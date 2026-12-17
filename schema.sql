@@ -1,3 +1,17 @@
+CREATE TABLE IF NOT EXISTS characters (
+    id INT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS players (
+    id SERIAL PRIMARY KEY,
+    character_id INT NOT NULL REFERENCES characters(id),
+    hp INT NOT NULL,
+    mp INT NOT NULL,
+    luck INT NOT NULL,
+    step INT NOT NULL DEFAULT 0
+);
+
 CREATE TABLE IF NOT EXISTS items (
     id INT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
