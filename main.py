@@ -240,7 +240,7 @@ def run(work):
                 return work(cursor)
         finally:
             connection.close()
-    except psycopg2.Error:
+    except Exception:    # нет связи, неверный пароль, ошибка кодировки
         return None
 
 
@@ -436,5 +436,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-    
