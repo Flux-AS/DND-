@@ -1,9 +1,13 @@
+"""DND: Замок дракона. Консольная игра, весь код в одном файле.
+
+Разделы: 1) настройки, 2) сюжет, 3) игровая логика, 4) база данных, 5) меню и игра."""
 import random
 
 try:
     import psycopg2
 except ImportError:
     psycopg2 = None
+
 
 DB = {"host": "localhost", "dbname": "postgres", "user": "postgres",
       "password": "1234", "connect_timeout": 3}
@@ -58,6 +62,7 @@ INSERT INTO achievements VALUES
     (1, 'Запасливый'), (2, 'Везунчик'), (3, 'Легенда'), (4, 'Победитель дракона')
 ON CONFLICT DO NOTHING;
 """
+
 
 STORY = [
     ("Ворота замка закрыты.",
@@ -143,7 +148,7 @@ def modifier(player, kind):
         bonus += 2
     if kind == "магия":
         bonus += 3
-    if player.get("trouble"):    # прошлая неудача мешает
+    if player.get("trouble"):
         bonus -= 1
     return bonus
 
@@ -176,7 +181,7 @@ def roll(player, kind):
         player["hp"] += 4
         player["mp"] += 3
         give(player, "Легенда")
-    player["trouble"] = total <= 5
+    player["trouble"] = total <= 5    # исход влияет на следующий шаг
     return f"{dice} + {bonus} = {total}. {name}", total > 5, total >= 17
 
 
@@ -223,7 +228,7 @@ def run(work):
                 return work(cursor)
         finally:
             connection.close()
-    except psycopg2.Error:
+    except Exception:    # нет связи, неверный пароль, ошибка кодировки
         return None
 
 
@@ -418,5 +423,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-    
